@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Cost calculator</title>
+<meta name="viewport"
+ content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+<a href="index.html">Home</a>
+<a href="details.html">Menus</a>
+<a href="plan.html">Cost calculator</a>
+</nav>
+<main>
+<h1>Cost calculator</h1>
+<p>Choose a menu and enter the guest count for an estimate before taxes.</p>
+<form onsubmit="calculate(); return false;">
+<label>Menu <select id="choice" required>
+<option value="">Select an option</option>
+<option value="150">Tea break</option>
+<option value="350">Lunch</option>
+<option value="550">Celebration</option>
+</select></label>
+<p><label>Guests <input type="number" id="count"
+ min="1" max="500" required></label></p>
+<p><button>Calculate cost</button></p>
+</form>
+<h2 id="result"></h2>
+</main>
+<script>
+function calculate() {
+    let choice = document.getElementById("choice").value;
+    let guests = document.getElementById("count").value;
+    let total = Number(choice) * Number(guests);
+    let answer = "Estimated cost: Rs. " + total;
+    document.getElementById("result").textContent = answer;
+}
+</script>
+</body>
+</html>
